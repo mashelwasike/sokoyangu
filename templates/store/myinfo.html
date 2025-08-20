@@ -1,0 +1,42 @@
+{% extends 'store/layouts/main.html' %}
+{% load static %}
+
+{% block content %}
+<div class="main-cont">
+    <div class="container uploads shadow mt-5 mb-5 rounded">
+        <div class="row">
+            <form method="POST" enctype="multipart/form-data" class="mb-2 mt-2">
+                {% csrf_token %}
+                
+                <div class="mb-3">
+                    <label for="id_category">First Name</label>
+                    {{ form.first_name }}
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_name">Last Name</label>
+                    {{ form.last_name }}
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_slug">Location</label>
+                    {{ form.location }}
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_image">Phone Number</label>
+                    {{ form.phone_no }}
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_small_description">Shop Name</label>
+                    {{ form.shop_name }}
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save</button>
+            </form>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

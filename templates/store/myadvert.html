@@ -1,0 +1,51 @@
+{% extends 'store/layouts/main.html' %}
+{% load static %}
+
+{% block content %}
+    <div class="container mt-5 mb-3 rounded">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="card border-0 shadow">
+                    <div class="card-body text-center">
+
+                        <div class="d-inline-block text-center">
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" 
+                                style="width: 80px; height: 80px;">
+                            </div>
+                        </div>
+
+
+                        <p><strong>{{ userinfo.first_name}} {{ userinfo.last_name}}</strong></p>
+                        <p><b>{{ userinfo.phone_no }}</b></p>
+                        <p><b>{{ userinfo.location }}</b></p>
+                        <p><b>{{ userinfo.shop_name }}</b></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-9">
+                <div class="container my_advert shadow rounded p-2">
+                    <strong class="mt-5"><h5>My Advert</h5></strong>
+                    <hr>
+                    <div class="row">
+                            <div class="wrapper">    
+                            {% for item in myadvert %}
+                                <div class="slide2">
+                                    <a href="{% url 'productview' item.category.slug item.slug %}" class="text-decoration-none text-dark">
+                                        <div class="category-image">
+                                            <img class="w-100 img-main" src="{{item.image.url}}" alt="">
+                                        </div>
+                                        <div class="card-body">
+                                            <div>{{ item.description|slice:":18"}}...</div>
+                                            <strong>{{ item.name }}</strong>
+                                            <p class="mt-0">{{ item.price }}</p>
+                                        </div>
+                                    </a>
+                                </div>
+                            {% endfor %}
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
